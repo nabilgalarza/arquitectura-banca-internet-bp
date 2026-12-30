@@ -13,8 +13,20 @@
 Este repositorio contiene la propuesta integral de arquitectura de soluciones para la plataforma de **Banca por Internet** de **la entidad BP**, diseñada bajo principios de arquitectura desacoplada, **Zero Trust**, alta disponibilidad multi-zona, recuperación ante desastres (**HA/DR**), cumplimiento regulatorio ecuatoriano (**LOPDP 2021** y normativa de la **Superintendencia de Bancos del Ecuador**) y optimización de costos (**FinOps**).
 
 El documento ejecutivo y técnico consolidado se encuentra disponible en:
-- **[Documento principal en PDF (`docs/Arquitectura_Banca_Internet_BP_v3.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3.pdf)**
+- **[Documento principal en PDF — v3 actualizada (`docs/Arquitectura_Banca_Internet_BP_v3_actualizada.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3_actualizada.pdf)**
+- [Documento original v3 (`docs/Arquitectura_Banca_Internet_BP_v3.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3.pdf) — versión entregada en CoderPad (30/12/2026)
 - [Documento extendido en PDF (`docs/Arquitectura_Banca_Internet_BP.pdf`)](docs/Arquitectura_Banca_Internet_BP.pdf)
+
+### Cambios en la versión actualizada
+
+1. **ADR-11:** se alineó el catálogo con el C2: nueve microservicios en AKS (tres base y seis complementarios, incluido Onboarding & IDV), más el BFF Web como contenedor de borde separado.
+2. **ADR-08:** se aclaró que Azure AI Face ofrece componentes, incluido *liveness* certificado ISO/IEC 30107-3, y que el proveedor IDV especializado entrega el flujo completo de *onboarding*.
+3. **Cosmos DB:** se corrigió la descripción del TTL: *Change Feed* archiva la auditoría en Blob WORM y, al expirar el TTL, los datos ya archivados se eliminan de Cosmos DB.
+4. **Diagrama C2:** el BFF Web quedó dentro del límite del clúster AKS, conservando el flujo Front Door → BFF → APIM.
+5. **ADR-06 & ADR-07:** se reemplazó la redacción en primera persona por una redacción técnica e impersonal.
+6. **Nota presupuestaria:** se ajustó la redacción sobre el costeo con Azure Pricing Calculator.
+7. **Tono:** se sustituyeron expresiones coloquiales de las páginas 1 y 6 por un tono técnico.
+8. **Diagrama C3 y metadatos:** se unificaron las etiquetas de Antifraude y Adaptador SPI / BCE con la terminología de componentes y se definieron el autor y el título del PDF.
 
 ---
 
@@ -24,7 +36,8 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 .
 ├── README.md
 ├── docs/
-│   ├── Arquitectura_Banca_Internet_BP_v3.pdf   # Documento principal (versión narrativa, 9 páginas)
+│   ├── Arquitectura_Banca_Internet_BP_v3_actualizada.pdf   # Documento principal (versión narrativa actualizada, 9 páginas)
+│   ├── Arquitectura_Banca_Internet_BP_v3.pdf   # Versión entregada en CoderPad (30/12/2026)
 │   └── Arquitectura_Banca_Internet_BP.pdf   # Documento extendido (Portada, C4, ADR-01..ADR-11, HA/DR, Seguridad, FinOps)
 ├── diagrams/
 │   ├── C1_Contexto.drawio                   # Editable (XML mxGraph) — Nivel 1: Contexto
@@ -63,7 +76,7 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 | **ADR-08** | Onboarding Facial y Protección Móvil | **Proveedor IDV certificado ISO/IEC 30107-3** + biometría local/FIDO2 + **RASP & App Attestation** | [ADR-08](adr/ADR-08-onboarding-reconocimiento-facial-seguridad-movil.md) |
 | **ADR-09** | Arquitectura y BD de Auditoría | **Event-Driven** (Service Bus + Outbox) → **Cosmos DB (*append-only*) + Blob WORM** + hash encadenado | [ADR-09](adr/ADR-09-base-datos-arquitectura-auditoria.md) |
 | **ADR-10** | Persistencia Clientes Frecuentes | **Modelo CQRS materializado + Cache-Aside (Redis)** con TTL diferenciado e invalidación por eventos | [ADR-10](adr/ADR-10-persistencia-clientes-frecuentes.md) |
-| **ADR-11** | Servicios Adicionales y Transferencias | Catálogo ampliado (Antifraude, Beneficiarios, SPI, BFF, Auditoría, Notificaciones) + **Saga Orquestada** | [ADR-11](adr/ADR-11-servicios-adicionales-orquestacion-saga.md) |
+| **ADR-11** | Servicios Adicionales y Transferencias | Catálogo ampliado (Onboarding & IDV, Antifraude, Beneficiarios, SPI, Auditoría, Notificaciones; BFF como contenedor separado) + **Saga Orquestada** | [ADR-11](adr/ADR-11-servicios-adicionales-orquestacion-saga.md) |
 
 ---
 

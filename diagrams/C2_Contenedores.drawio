@@ -11,8 +11,26 @@
         <mxCell id="11" value="&lt;b&gt;Banca por Internet BP — Microsoft Azure (VNet Privada · AKS Multi-Zona + PaaS)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Región Primaria (3 AZ) + DR Warm Standby en Región Secundaria · Zero Trust / Private Endpoints&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="40" y="82" width="1840" height="995" as="geometry"/>
         </mxCell>
-        <mxCell id="12" value="&lt;b&gt;Clúster Azure Kubernetes Service (AKS) — Microservicios Desacoplados&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Comunicación interna mTLS · Auto-healing (Probes, HPA, KEDA, PDB)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="12" value="&lt;b&gt;Clúster Azure Kubernetes Service (AKS) — Microservicios Desacoplados&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Comunicación interna mTLS · Auto-healing (Probes, HPA, KEDA, PDB)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=none;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="70" y="385" width="1780" height="345" as="geometry"/>
+        </mxCell>
+        <mxCell id="68" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052" y="130" width="291" height="256"/>
+        </mxCell>
+        <mxCell id="69" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;dashed=1;strokeWidth=2;startArrow=none;endArrow=none;fillColor=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="70" y="385"/>
+            <mxPoint as="targetPoint" x="70" y="385"/>
+            <Array as="points">
+              <mxPoint x="1052" y="385"/>
+              <mxPoint x="1052" y="130"/>
+              <mxPoint x="1343" y="130"/>
+              <mxPoint x="1343" y="385"/>
+              <mxPoint x="1850" y="385"/>
+              <mxPoint x="1850" y="730"/>
+              <mxPoint x="70" y="730"/>
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="13" value="&lt;b&gt;SPA Web&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[React / TypeScript]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Interfaz web servida por Front Door; sin tokens en navegador.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="85" y="145" width="240" height="100" as="geometry"/>
@@ -104,7 +122,9 @@
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="41" value="Web [HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="15" target="16">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="105" y="73"/>
+          </mxGeometry>
         </mxCell>
         <mxCell id="42" value="Móvil: APIs y Onboarding [HTTPS/REST + OIDC]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="15" target="17">
           <mxGeometry relative="1" as="geometry">
@@ -115,7 +135,9 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="43" value="REST + JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="16" target="17">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="-100" y="73"/>
+          </mxGeometry>
         </mxCell>
         <mxCell id="44" value="mTLS / HTTPS (Enrutamiento por dominio hacia AKS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="18">
           <mxGeometry relative="1" as="geometry">

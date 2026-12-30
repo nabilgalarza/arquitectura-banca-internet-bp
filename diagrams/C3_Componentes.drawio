@@ -62,13 +62,13 @@
         <mxCell id="28" value="&lt;b&gt;Cliente Detalle (Lazy)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Circuit Breaker]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Consulta sistema de detalle solo si se solicita.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;fontColor=#0F172A;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="1625" y="605" width="165" height="105" as="geometry"/>
         </mxCell>
-        <mxCell id="29" value="&lt;b&gt;Servicio Antifraude&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Contenedor AKS]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Scoring de riesgo en tiempo real.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+        <mxCell id="29" value="&lt;b&gt;Servicio Antifraude&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Componente de Riesgo]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Scoring de riesgo en tiempo real.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="55" y="935" width="225" height="95" as="geometry"/>
         </mxCell>
         <mxCell id="30" value="&lt;b&gt;Core Bancario&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Débitos, reversos y datos básicos.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="310" y="935" width="245" height="95" as="geometry"/>
         </mxCell>
-        <mxCell id="31" value="&lt;b&gt;Adaptador SPI / BCE&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Contenedor ACL]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Red interbancaria (supuesto).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+        <mxCell id="31" value="&lt;b&gt;Adaptador SPI / BCE&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Componente ACL]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Red interbancaria (supuesto).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="585" y="935" width="230" height="95" as="geometry"/>
         </mxCell>
         <mxCell id="32" value="&lt;b&gt;Azure SQL&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sagas + Outbox]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Estado transaccional ACID.&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#2B6CB0;strokeColor=#1E4E8C;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
