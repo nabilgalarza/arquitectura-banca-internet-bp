@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-29T18:00:00.000Z" agent="GrokBot-C4" version="24.0.0" type="device">
+  <diagram id="C2_Contenedores" name="C2 Contenedores">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="10" value="&lt;b&gt;C2 — Diagrama de Contenedores (Arquitectura Técnica en Microsoft Azure)&lt;/b&gt;&lt;br/&gt;Canales digitales, borde WAF, API Gateway, microservicios en AKS multi-zona, mensajería, datos y sistemas externos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#003366;fontColor=#FFFFFF;strokeColor=none;align=left;spacingLeft=16;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1920" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;Banca por Internet BP — Microsoft Azure (VNet Privada · AKS Multi-Zona + PaaS)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Región Primaria (3 AZ) + DR Warm Standby en Región Secundaria · Zero Trust / Private Endpoints&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="82" width="1840" height="995" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Clúster Azure Kubernetes Service (AKS) — Microservicios Desacoplados&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Comunicación interna mTLS · Auto-healing (Probes, HPA, KEDA, PDB)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="385" width="1780" height="345" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;SPA Web&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[React / TypeScript]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Interfaz web servida por Front Door; sin tokens en navegador.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="85" y="145" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;App Móvil&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Flutter iOS / Android]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;AppAuth (RFC 8252), biometría, RASP y App Attestation.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="385" y="145" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Azure Front Door + WAF&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Borde Global / OWASP WAF]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;TLS 1.3, mitigación DDoS/bots y failover multi-región.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E3A8A;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="715" y="145" width="270" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;BFF Web (Token Handler)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Contenedor en AKS]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Cliente OAuth confidencial; cookies HttpOnly SameSite.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="145" width="265" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Azure API Management (APIM)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[API Gateway · VNet Privada]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Gateway Routing/Offloading, validación JWT/acr, rate limiting y mTLS hacia backends.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E3A8A;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="145" width="420" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;Perfil de Cliente&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: API Composition]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Combina datos básicos (Core) + detalle lazy con Cache-Aside (Redis).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="95" y="438" width="310" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;Movimientos (CQRS)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Consultas]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Consulta histórico desde vista CQRS y caché para clientes frecuentes.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="438" width="310" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Transferencias (Saga)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Orquestador Saga]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Orquesta Antifraude, débito Core (ACL), SPI, compensaciones y Outbox.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="785" y="438" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;Adaptador SPI / Interbancario&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: ACL Externo]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Encapsula integración con red interbancaria SPI/BCE (supuesto).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="438" width="315" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;Beneficiarios&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Cuentas Frecuentes]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Gestiona destinatarios propios e interbancarios con Step-Up MFA.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="438" width="315" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="&lt;b&gt;Onboarding &amp;amp; IDV&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Biometría / Liveness]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Orquesta captura cédula/selfie, liveness ISO 30107-3, Registro Civil y alta IdP.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="592" width="360" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="&lt;b&gt;Antifraude / Motor de Riesgo&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Scoring + Reglas]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Evalúa riesgo síncrono pre-transferencia y analiza eventos asíncronos.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="555" y="592" width="360" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="&lt;b&gt;Notificaciones&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Multicanal + Failover]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Consume MovimientoRegistrado; colas por canal (Push, SMS, Email) + DLQ.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="970" y="592" width="395" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="&lt;b&gt;Auditoría Inmutable&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Microservicio: Event-Driven]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Consume eventos de acciones del cliente; persiste con hash encadenado.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="592" width="395" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="&lt;b&gt;Azure Cache for Redis&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Caché Distribuido · TLS]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Cache-Aside (clientes frecuentes, detalle) y sesiones BFF.&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#2B6CB0;strokeColor=#1E4E8C;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="75" y="795" width="260" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="&lt;b&gt;BD Lectura CQRS &amp;amp; Sagas&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Cosmos DB / Azure SQL]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Vista materializada de movimientos, estado de Sagas y Outbox.&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#2B6CB0;strokeColor=#1E4E8C;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="795" width="285" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="&lt;b&gt;Azure Event Hubs (CDC)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Streaming · Debezium]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Ingesta cambios confirmados del Core hacia proyección CQRS.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E7490;strokeColor=#155E75;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="680" y="795" width="270" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="&lt;b&gt;Azure Service Bus Topics&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Pub/Sub · AMQP · DLQ]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Distribuye MovimientoRegistrado, Auditoría e invalidación caché.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E7490;strokeColor=#155E75;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="980" y="795" width="290" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="&lt;b&gt;Auditoría WORM&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Cosmos DB + Blob WORM]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Almacén append-only caliente + retención legal inmutable.&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#2B6CB0;strokeColor=#1E4E8C;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="795" width="275" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="&lt;b&gt;Seguridad &amp;amp; Observabilidad&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Key Vault/HSM · Monitor]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;OpenTelemetry, Grafana, Defender for Cloud y Sentinel.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#1E293B;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1605" y="795" width="250" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="&lt;b&gt;IdP OAuth 2.0 / OIDC&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Producto Existente]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Emite JWT/Refresh rotativos, MFA y Step-Up (acr).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1135" width="280" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="&lt;b&gt;IDV + Registro Civil (Sup.)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Externos · ISO 30107-3]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Verificación facial/liveness y consulta identidad oficial.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="355" y="1135" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="&lt;b&gt;Sistema Detalle Cliente&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Independiente]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Datos detallados/KYC consultados bajo demanda.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="675" y="1135" width="270" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="&lt;b&gt;Core Bancario&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[On-Premises · ExpressRoute]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;System of Record: saldos, transferencias y log CDC.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="975" y="1135" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="&lt;b&gt;SPI / BCE (Supuesto)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Red Interbancaria]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Liquidación de transferencias hacia otros bancos.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1295" y="1135" width="270" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="&lt;b&gt;ANH / ACS / Twilio / SendGrid&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Proveedores Notificación]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Push (FCM/APNs) y SMS/Email con failover automático.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="1135" width="285" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="HTTPS / Cookie HttpOnly" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="13" target="15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="290"/>
+              <mxPoint x="769" y="290"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40" value="HTTPS / JWT&lt;br/&gt;+ Onboarding" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="Web [HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="15" target="16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="Móvil: APIs y Onboarding [HTTPS/REST + OIDC]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="15" target="17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="917" y="305"/>
+              <mxPoint x="1494" y="305"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="43" value="REST + JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="16" target="17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="mTLS / HTTPS (Enrutamiento por dominio hacia AKS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1600" y="352"/>
+              <mxPoint x="250" y="352"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1600" y="352"/>
+              <mxPoint x="595" y="352"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1600" y="352"/>
+              <mxPoint x="955" y="352"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1683" y="352"/>
+              <mxPoint x="1667" y="352"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="48" value="Onboarding [mTLS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1600" y="352"/>
+              <mxPoint x="78" y="352"/>
+              <mxPoint x="78" y="570"/>
+              <mxPoint x="230" y="570"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="49" value="mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="20" target="21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="50" value="Scoring [mTLS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="20" target="24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="51" value="Cache-Aside" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="18" target="27">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="172" y="755"/>
+              <mxPoint x="179" y="755"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="52" value="Lectura CQRS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="19" target="28">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="533" y="755"/>
+              <mxPoint x="507" y="755"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="53" value="Proyección" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="29" target="28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="54" value="Outbox [AMQP]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="20" target="30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1074" y="755"/>
+              <mxPoint x="1052" y="755"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="55" value="AMQP Sub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="30" target="25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="56" value="Eventos Auditoría" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="30" target="26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1226" y="750"/>
+              <mxPoint x="1518" y="750"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="57" value="Append-Only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="26" target="31">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1657" y="765"/>
+              <mxPoint x="1506" y="765"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="58" value="JWKS / OIDC / PKCE (desde BFF, App y APIM)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1858" y="195"/>
+              <mxPoint x="1858" y="1098"/>
+              <mxPoint x="185" y="1098"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59" value="Alta IdP [OIDC]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="23" target="33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="1055"/>
+              <mxPoint x="247" y="1055"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60" value="HTTPS / IDV + Reg. Civil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="23" target="34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="1020"/>
+              <mxPoint x="500" y="1020"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="61" value="Datos básicos [REST/gRPC vía ACL, mTLS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="18" target="36">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="287" y="962"/>
+              <mxPoint x="1085" y="962"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="62" value="Lazy REST [VNet]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="18" target="35">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="358" y="996"/>
+              <mxPoint x="810" y="996"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="63" value="Debezium CDC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="36" target="29">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1033" y="1025"/>
+              <mxPoint x="815" y="1025"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="64" value="Transferencias ACL [REST/gRPC]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="20" target="36">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1006" y="938"/>
+              <mxPoint x="1172" y="938"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="65" value="Canal SPI (Sup.)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="21" target="37">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1412" y="975"/>
+              <mxPoint x="1430" y="975"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="66" value="Push / SMS / Email [HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="25" target="38">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1305" y="940"/>
+              <mxPoint x="1737" y="940"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="67" value="&lt;b&gt;Leyenda (Modelo C4)&lt;/b&gt;&lt;br/&gt;Contenedor / Microservicio &amp;nbsp;|&amp;nbsp; Seguridad / Borde / Gateway &amp;nbsp;|&amp;nbsp; Base de Datos / Caché &amp;nbsp;|&amp;nbsp; Mensajería / Streaming &amp;nbsp;|&amp;nbsp; Plataforma / Observabilidad &amp;nbsp;|&amp;nbsp; Sistema Externo / On-Prem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;fontColor=#1E293B;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1255" width="1835" height="65" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-29T18:00:00.000Z" agent="GrokBot-C4" version="24.0.0" type="device">
+  <diagram id="C1_Contexto" name="C1 Contexto">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="10" value="&lt;b&gt;C1 — Diagrama de Contexto del Sistema&lt;/b&gt;&lt;br/&gt;Banca por Internet (Entidad BP, Ecuador) — Actores, sistema en foco e integraciones externas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#003366;fontColor=#FFFFFF;strokeColor=none;align=left;spacingLeft=16;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1600" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;Cliente Persona&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Persona]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Consulta movimientos y saldos; ejecuta transferencias propias e interbancarias.&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="160" y="100" width="250" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Cliente Nuevo (Onboarding)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Persona]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Se registra en app móvil con cédula, selfie y reconocimiento facial.&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="675" y="100" width="250" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;Operador / Auditor Interno&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Persona]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Revisa trazas de auditoría, alertas antifraude, conciliación y soporte.&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="100" width="250" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;Banca por Internet BP&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema de Software — Microsoft Azure]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Plataforma digital multicanal (SPA React y App Flutter) con API Gateway, microservicios desacoplados, CQRS, Saga, notificaciones y auditoría inmutable.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="570" y="390" width="460" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Proveedor OAuth 2.0 / OIDC&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo — Existente]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Producto corporativo de identidad, emisión de tokens, MFA y Step-Up.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="350" width="270" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;Sistema Detalle de Cliente&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Complementa datos extendidos y atributos KYC del cliente bajo demanda.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="530" width="270" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Proveedor IDV / Biometría&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;OCR documental, reconocimiento facial y liveness ISO/IEC 30107-3.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="350" width="270" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;Registro Civil del Ecuador&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo — Supuesto]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Validación oficial de identidad y biometría en el onboarding remoto.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="530" width="270" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;Core Bancario&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo — System of Record]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Datos básicos, productos, saldos autoritativos y libro de movimientos.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="130" y="780" width="310" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;SPI / Banco Central del Ecuador&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo — Supuesto]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Red interbancaria nacional para transferencias hacia otras entidades.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="645" y="780" width="310" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;Proveedores de Notificación&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistemas Externos — Mín. 2 Canales]&lt;/i&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;Push (ANH → FCM/APNs) y SMS/Email (Azure Comm. Services + failover Twilio/SendGrid).&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#4B5563;fontColor=#FFFFFF;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="780" width="320" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="Consulta movimientos y hace transferencias&lt;br/&gt;[HTTPS / SPA React &amp;amp; App Flutter]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="11" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="310"/>
+              <mxPoint x="662" y="310"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" value="Onboarding facial y enrolamiento&lt;br/&gt;[HTTPS / App Flutter]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="12" target="14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="Audita operaciones y monitorea alertas&lt;br/&gt;[HTTPS / Portal Interno]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="13" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1315" y="310"/>
+              <mxPoint x="938" y="310"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="Autentica, valida JWT y Step-Up&lt;br/&gt;[OAuth 2.0 / OIDC / PKCE]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="Consulta detalle extendido (lazy)&lt;br/&gt;[HTTPS / Red Privada]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="Verifica cédula, selfie y liveness&lt;br/&gt;[HTTPS / API IDV]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="Valida identidad oficial (supuesto)&lt;br/&gt;[HTTPS / Servicio Institucional]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="Transferencias síncronas (ACL) y CDC&lt;br/&gt;[REST/gRPC · Event Hubs]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="662" y="680"/>
+              <mxPoint x="285" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="Curse interbancario (supuesto)&lt;br/&gt;[Canal Seguro / ACL]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="Envía alertas obligatorias (Push/SMS/Email)&lt;br/&gt;[HTTPS / Failover Multi-Proveedor]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="14" target="21">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="938" y="680"/>
+              <mxPoint x="1320" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="&lt;b&gt;Leyenda (Modelo C4)&lt;/b&gt;&lt;br/&gt;Persona / Actor &amp;nbsp;|&amp;nbsp; Sistema en Foco (Azure) &amp;nbsp;|&amp;nbsp; Sistema Externo / Legado &amp;nbsp;|&amp;nbsp; Supuesto indicado en etiqueta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;fontColor=#1E293B;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="945" width="490" height="90" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
