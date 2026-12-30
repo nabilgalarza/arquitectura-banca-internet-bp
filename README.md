@@ -21,12 +21,16 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 
 1. **ADR-11:** se alineó el catálogo con el C2: nueve microservicios en AKS (tres base y seis complementarios, incluido Onboarding & IDV), más el BFF Web como contenedor de borde separado.
 2. **ADR-08:** se aclaró que Azure AI Face ofrece componentes, incluido *liveness* certificado ISO/IEC 30107-3, y que el proveedor IDV especializado entrega el flujo completo de *onboarding*.
-3. **Cosmos DB:** se corrigió la descripción del TTL: *Change Feed* archiva la auditoría en Blob WORM y, al expirar el TTL, los datos ya archivados se eliminan de Cosmos DB.
+3. **Cosmos DB:** se corrigió la descripción del TTL: un proceso lector del *Change Feed* archiva la auditoría en Blob WORM y, al expirar el TTL, los datos ya archivados se eliminan de Cosmos DB.
 4. **Diagrama C2:** el BFF Web quedó dentro del límite del clúster AKS, conservando el flujo Front Door → BFF → APIM.
 5. **ADR-06 & ADR-07:** se reemplazó la redacción en primera persona por una redacción técnica e impersonal.
 6. **Nota presupuestaria:** se ajustó la redacción sobre el costeo con Azure Pricing Calculator.
 7. **Tono:** se sustituyeron expresiones coloquiales de las páginas 1 y 6 por un tono técnico.
 8. **Diagrama C3 y metadatos:** se unificaron las etiquetas de Antifraude y Adaptador SPI / BCE con la terminología de componentes y se definieron el autor y el título del PDF.
+9. **Etiquetas del diagrama C2:** se reubicaron "Web [HTTPS]" y "REST + JWT" sobre sus respectivas flechas (Front Door → BFF → APIM), separadas del flujo móvil.
+10. **ADR-09 (retención):** se unificó en 180 días el tiempo de retención caliente de la auditoría en Cosmos DB.
+11. **ADR-08 (redacción):** se precisó la redacción sobre construir el flujo de *onboarding* con componentes sueltos de visión.
+12. **Cosmos DB Change Feed:** se aclaró que un proceso lector del *Change Feed* es el que archiva la auditoría en Blob WORM.
 
 ---
 

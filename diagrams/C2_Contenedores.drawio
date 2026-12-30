@@ -122,9 +122,7 @@
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="41" value="Web [HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="15" target="16">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint as="offset" x="105" y="73"/>
-          </mxGeometry>
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="42" value="Móvil: APIs y Onboarding [HTTPS/REST + OIDC]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="15" target="17">
           <mxGeometry relative="1" as="geometry">
@@ -135,9 +133,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="43" value="REST + JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="16" target="17">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint as="offset" x="-100" y="73"/>
-          </mxGeometry>
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="44" value="mTLS / HTTPS (Enrutamiento por dominio hacia AKS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;" edge="1" parent="1" source="17" target="18">
           <mxGeometry relative="1" as="geometry">
