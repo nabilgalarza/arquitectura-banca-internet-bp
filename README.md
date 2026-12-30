@@ -13,7 +13,7 @@
 Este repositorio contiene la propuesta integral de arquitectura de soluciones para la plataforma de **Banca por Internet** de **la entidad BP**, diseñada bajo principios de arquitectura desacoplada, **Zero Trust**, alta disponibilidad multi-zona, recuperación ante desastres (**HA/DR**), cumplimiento regulatorio ecuatoriano (**LOPDP 2021** y normativa de la **Superintendencia de Bancos del Ecuador**) y optimización de costos (**FinOps**).
 
 El documento ejecutivo y técnico consolidado se encuentra disponible en:
-- **[Documento principal en PDF (`docs/Arquitectura_Banca_Internet_BP_Narrativa_v3.pdf`)](docs/Arquitectura_Banca_Internet_BP_Narrativa_v3.pdf)**
+- **[Documento principal en PDF (`docs/Arquitectura_Banca_Internet_BP_v3.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3.pdf)**
 - [Documento extendido en PDF (`docs/Arquitectura_Banca_Internet_BP.pdf`)](docs/Arquitectura_Banca_Internet_BP.pdf)
 
 ---
@@ -24,7 +24,7 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 .
 ├── README.md
 ├── docs/
-│   ├── Arquitectura_Banca_Internet_BP_Narrativa_v3.pdf   # Documento principal (versión narrativa, 9 páginas)
+│   ├── Arquitectura_Banca_Internet_BP_v3.pdf   # Documento principal (versión narrativa, 9 páginas)
 │   └── Arquitectura_Banca_Internet_BP.pdf   # Documento extendido (Portada, C4, ADR-01..ADR-11, HA/DR, Seguridad, FinOps)
 ├── diagrams/
 │   ├── C1_Contexto.drawio                   # Editable (XML mxGraph) — Nivel 1: Contexto
