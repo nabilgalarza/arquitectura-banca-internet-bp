@@ -14,7 +14,7 @@ Este repositorio contiene la propuesta integral de arquitectura de soluciones pa
 
 El documento ejecutivo y técnico consolidado se encuentra disponible en:
 - **[Documento principal en PDF — v3 corregida (`docs/Arquitectura_Banca_Internet_BP_v3_corregida.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3_corregida.pdf)** (10 páginas)
-- [Documento extendido en PDF (`docs/Arquitectura_Banca_Internet_BP.pdf`)](docs/Arquitectura_Banca_Internet_BP.pdf) — versión anterior; prevalece la v3 corregida
+- [Documento extendido en PDF (`docs/Arquitectura_Banca_Internet_BP_corregida.pdf`)](docs/Arquitectura_Banca_Internet_BP_corregida.pdf) (27 páginas) — documento extendido corregido y alineado con la v3 corregida
 
 ### Cambios en la versión corregida respecto de la versión entregada en CoderPad (30/12/2026)
 
@@ -27,6 +27,7 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 7. **Diagrama C3:** etiquetas de la Saga y del Outbox en sus flechas, y Antifraude / Adaptador SPI rotulados como contenedores, coherentes con la leyenda.
 8. **Azure Managed Redis:** reemplaza a Azure Cache for Redis (su sucesor), en texto y diagramas.
 9. **Tono y forma:** redacción técnica e impersonal, sin expresiones coloquiales; pie de página y metadatos (título, autor, asunto) actualizados.
+10. **Documento extendido:** se corrigió el documento extendido (27 páginas) y se alineó con la v3 corregida; reemplaza al documento extendido anterior de 26 páginas.
 
 ---
 
@@ -37,7 +38,7 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 ├── README.md
 ├── docs/
 │   ├── Arquitectura_Banca_Internet_BP_v3_corregida.pdf   # Documento principal (versión corregida, 10 páginas)
-│   └── Arquitectura_Banca_Internet_BP.pdf   # Documento extendido (Portada, C4, ADR-01..ADR-11, HA/DR, Seguridad, FinOps)
+│   └── Arquitectura_Banca_Internet_BP_corregida.pdf   # Documento extendido corregido y alineado con la v3 corregida (27 páginas; Portada, C4, ADR-01..ADR-11, HA/DR, Seguridad, FinOps)
 ├── diagrams/
 │   ├── C1_Contexto.drawio                   # Editable (XML mxGraph) — Nivel 1: Contexto
 │   ├── C1_Contexto.png                      # Render alta resolución — Nivel 1: Contexto
