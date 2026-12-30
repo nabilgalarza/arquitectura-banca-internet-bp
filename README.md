@@ -14,10 +14,9 @@ Este repositorio contiene la propuesta integral de arquitectura de soluciones pa
 
 El documento ejecutivo y técnico consolidado se encuentra disponible en:
 - **[Documento principal en PDF — v3 corregida (`docs/Arquitectura_Banca_Internet_BP_v3_corregida.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3_corregida.pdf)** (10 páginas)
-- [Documento original v3 (`docs/Arquitectura_Banca_Internet_BP_v3.pdf`)](docs/Arquitectura_Banca_Internet_BP_v3.pdf) — versión entregada en CoderPad (30/12/2026)
 - [Documento extendido en PDF (`docs/Arquitectura_Banca_Internet_BP.pdf`)](docs/Arquitectura_Banca_Internet_BP.pdf) — versión anterior; prevalece la v3 corregida
 
-### Cambios en la versión corregida respecto de la original
+### Cambios en la versión corregida respecto de la versión entregada en CoderPad (30/12/2026)
 
 1. **ADR-11:** catálogo alineado con el C2: nueve microservicios en AKS (tres base y seis complementarios, incluido Onboarding & IDV), más el BFF Web como contenedor de borde separado.
 2. **ADR-08:** se reconoce que Azure AI Face y AWS Rekognition ofrecen *liveness* certificado ISO/IEC 30107-3; el proveedor IDV especializado se justifica por el flujo completo (cédula ecuatoriana, fraude documental, orquestación KYC, SLA).
@@ -38,7 +37,6 @@ El documento ejecutivo y técnico consolidado se encuentra disponible en:
 ├── README.md
 ├── docs/
 │   ├── Arquitectura_Banca_Internet_BP_v3_corregida.pdf   # Documento principal (versión corregida, 10 páginas)
-│   ├── Arquitectura_Banca_Internet_BP_v3.pdf   # Versión entregada en CoderPad (30/12/2026)
 │   └── Arquitectura_Banca_Internet_BP.pdf   # Documento extendido (Portada, C4, ADR-01..ADR-11, HA/DR, Seguridad, FinOps)
 ├── diagrams/
 │   ├── C1_Contexto.drawio                   # Editable (XML mxGraph) — Nivel 1: Contexto
